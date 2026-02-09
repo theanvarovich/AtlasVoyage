@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AtlasVoyage Travel — Tailor-made Trips. Zero Stress.</title>
+  <meta name="description" content="AtlasVoyage Travel offers tailor-made trips to over 80 destinations worldwide. Custom itineraries, handpicked stays, and 24/7 support. Book your dream trip today.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' stroke='%231e85e6' stroke-width='2' fill='none'/%3E%3Cpath d='M8 20 L16 8 L24 20' stroke='%231e85e6' stroke-width='2.5' stroke-linecap='round' fill='none'/%3E%3Cpath d='M11 17 L16 24 L21 17' stroke='%2360bffa' stroke-width='2' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav id="navbar" class="navbar">
+  <div class="container" style="display:flex;align-items:center;justify-content:space-between;height:72px;">
+    <a href="#hero" class="logo-link" style="text-decoration:none;display:flex;align-items:center;gap:8px;">
+      <svg class="logo-svg" width="32" height="32" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="15" stroke="currentColor" stroke-width="2"/><path d="M8 20 L16 8 L24 20" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 17 L16 24 L21 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/></svg>
+      <span class="logo-text" style="font-family:'Playfair Display',serif;font-weight:700;font-size:1.35rem;">Atlas<span class="logo-accent">Voyage</span></span>
+    </a>
+    <div class="desktop-nav" style="display:flex;align-items:center;gap:28px;">
+      <a href="#destinations" class="nav-link" data-section="destinations">Destinations</a>
+      <a href="#packages" class="nav-link" data-section="packages">Packages</a>
+      <a href="#why-us" class="nav-link" data-section="why-us">Why Us</a>
+      <a href="#reviews" class="nav-link" data-section="reviews">Reviews</a>
+      <a href="#faq" class="nav-link" data-section="faq">FAQ</a>
+      <a href="#contact" class="nav-link" data-section="contact">Contact</a>
+      <button onclick="openBookingModal()" class="btn-primary" style="padding:10px 24px;font-size:0.9rem;">Book a Trip</button>
+    </div>
+    <button id="hamburger" class="hamburger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div id="mobile-menu" class="mobile-menu">
+  <a href="#destinations" class="nav-link" data-section="destinations">Destinations</a>
+  <a href="#packages" class="nav-link" data-section="packages">Packages</a>
+  <a href="#why-us" class="nav-link" data-section="why-us">Why Us</a>
+  <a href="#reviews" class="nav-link" data-section="reviews">Reviews</a>
+  <a href="#faq" class="nav-link" data-section="faq">FAQ</a>
+  <a href="#contact" class="nav-link" data-section="contact">Contact</a>
+  <button onclick="openBookingModal()" class="btn-primary" style="margin-top:12px;">Book a Trip</button>
+</div>
+
+<!-- ===== HERO ===== -->
+<section id="hero" class="hero">
+  <div class="hero-bg" role="img" aria-label="Beautiful tropical beach with turquoise water"></div>
+  <div class="container" style="position:relative;z-index:1;color:#fff;padding-top:100px;padding-bottom:60px;">
+    <h1 style="font-size:clamp(2.2rem,6vw,4rem);max-width:700px;margin-bottom:20px;">Plan your next unforgettable escape</h1>
+    <p style="font-size:clamp(1rem,2vw,1.2rem);max-width:540px;line-height:1.7;opacity:0.92;margin-bottom:36px;">Curated travel experiences designed around you—from handpicked stays to fully guided adventures. We handle every detail so you can focus on the journey.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:16px;margin-bottom:48px;">
+      <a href="#packages" class="btn-primary">Explore Packages &#8594;</a>
+      <a href="#contact" class="btn-secondary">Talk to an Expert</a>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:28px;">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span style="display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,0.15);backdrop-filter:blur(4px);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/></svg></span>
+        <span style="font-size:0.9rem;opacity:0.9;">Flexible booking</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span style="display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,0.15);backdrop-filter:blur(4px);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span>
+        <span style="font-size:0.9rem;opacity:0.9;">Best price guidance</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span style="display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,0.15);backdrop-filter:blur(4px);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+        <span style="font-size:0.9rem;opacity:0.9;">24/7 support</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== DESTINATIONS ===== -->
+<section id="destinations" class="section" style="background:var(--neutral-50);">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:48px;" class="fade-up">
+      <h2 class="section-title">Popular Destinations</h2>
+      <p class="section-sub" style="margin:0 auto;">Explore the world's most sought-after destinations, handpicked by our travel experts for unforgettable experiences.</p>
+    </div>
+    <div class="dest-grid">
+      <div class="dest-card fade-up" style="aspect-ratio:4/3;"><img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=600&q=75" alt="Lush green rice terraces in Bali, Indonesia" width="600" height="450" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;"><div class="dest-overlay"><h3 style="font-size:1.3rem;margin-bottom:4px;font-family:'Playfair Display',serif;">Bali, Indonesia</h3><p style="font-size:0.88rem;opacity:0.85;">Temples, rice terraces &amp; vibrant culture</p></div></div>
+      <div class="dest-card fade-up" style="aspect-ratio:4/3;"><img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=600&q=75" alt="Eiffel Tower and Paris cityscape at sunset" width="600" height="450" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;"><div class="dest-overlay"><h3 style="font-size:1.3rem;margin-bottom:4px;font-family:'Playfair Display',serif;">Paris, France</h3><p style="font-size:0.88rem;opacity:0.85;">Art, romance &amp; world-class cuisine</p></div></div>
+      <div class="dest-card fade-up" style="aspect-ratio:4/3;"><img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=600&q=75" alt="Dubai skyline with Burj Khalifa at dusk" width="600" height="450" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;"><div class="dest-overlay"><h3 style="font-size:1.3rem;margin-bottom:4px;font-family:'Playfair Display',serif;">Dubai, UAE</h3><p style="font-size:0.88rem;opacity:0.85;">Luxury, desert adventures &amp; skyscrapers</p></div></div>
+      <div class="dest-card fade-up" style="aspect-ratio:4/3;"><img src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=600&q=75" alt="Tokyo Tower glowing at night with city lights" width="600" height="450" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;"><div class="dest-overlay"><h3 style="font-size:1.3rem;margin-bottom:4px;font-family:'Playfair Display',serif;">Tokyo, Japan</h3><p style="font-size:0.88rem;opacity:0.85;">Tradition meets futuristic innovation</p></div></div>
+      <div class="dest-card fade-up" style="aspect-ratio:4/3;"><img src="https://images.unsplash.com/photo-1580060839134-75a5edca2e99?w=600&q=75" alt="Panoramic view of Cape Town with Table Mountain" width="600" height="450" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;"><div class="dest-overlay"><h3 style="font-size:1.3rem;margin-bottom:4px;font-family:'Playfair Display',serif;">Cape Town, South Africa</h3><p style="font-size:0.88rem;opacity:0.85;">Stunning coastlines &amp; rich heritage</p></div></div>
+      <div class="dest-card fade-up" style="aspect-ratio:4/3;"><img src="https://images.unsplash.com/photo-1531366936337-7c912a4589a7?w=600&q=75" alt="Snow-capped Swiss Alps with green valley" width="600" height="450" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;"><div class="dest-overlay"><h3 style="font-size:1.3rem;margin-bottom:4px;font-family:'Playfair Display',serif;">Swiss Alps, Switzerland</h3><p style="font-size:0.88rem;opacity:0.85;">Alpine beauty &amp; outdoor adventure</p></div></div>
+    </div>
+
+    <!-- Hidden destinations -->
+    <div id="more-destinations" class="dest-grid dest-grid-hidden" style="margin-top:24px;">
+      <div class="dest-card fade-up" style="aspect-ratio:4/3;"><img src="https://images.unsplash.com/photo-1613395877344-13d4a8e0d49e?w=600&q=75" alt="White-washed buildings with blue domes in Santorini, Greece" width="600" height="450" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;"><div class="dest-overlay"><h3 style="font-size:1.3rem;margin-bottom:4px;font-family:'Playfair Display',serif;">Santorini, Greece</h3><p style="font-size:0.88rem;opacity:0.85;">Iconic sunsets &amp; Mediterranean charm</p></div></div>
+      <div class="dest-card fade-up" style="aspect-ratio:4/3;"><img src="https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?w=600&q=75" alt="New York City skyline with Statue of Liberty" width="600" height="450" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;"><div class="dest-overlay"><h3 style="font-size:1.3rem;margin-bottom:4px;font-family:'Playfair Display',serif;">New York, USA</h3><p style="font-size:0.88rem;opacity:0.85;">The city that never sleeps</p></div></div>
+      <div class="dest-card fade-up" style="aspect-ratio:4/3;"><img src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=600&q=75" alt="Crystal clear water overwater bungalows in Maldives" width="600" height="450" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;"><div class="dest-overlay"><h3 style="font-size:1.3rem;margin-bottom:4px;font-family:'Playfair Display',serif;">Maldives</h3><p style="font-size:0.88rem;opacity:0.85;">Paradise islands &amp; crystal lagoons</p></div></div>
+      <div class="dest-card fade-up" style="aspect-ratio:4/3;"><img src="https://images.unsplash.com/photo-1552832230-c0197dd311b5?w=600&q=75" alt="Colosseum in Rome, Italy at golden hour" width="600" height="450" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;"><div class="dest-overlay"><h3 style="font-size:1.3rem;margin-bottom:4px;font-family:'Playfair Display',serif;">Rome, Italy</h3><p style="font-size:0.88rem;opacity:0.85;">Ancient ruins &amp; la dolce vita</p></div></div>
+      <div class="dest-card fade-up" style="aspect-ratio:4/3;"><img src="https://images.unsplash.com/photo-1583422409516-2895a77efded?w=600&q=75" alt="Sagrada Familia cathedral in Barcelona, Spain" width="600" height="450" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;"><div class="dest-overlay"><h3 style="font-size:1.3rem;margin-bottom:4px;font-family:'Playfair Display',serif;">Barcelona, Spain</h3><p style="font-size:0.88rem;opacity:0.85;">Gaudí masterpieces &amp; beach vibes</p></div></div>
+      <div class="dest-card fade-up" style="aspect-ratio:4/3;"><img src="https://images.unsplash.com/photo-1489749798305-4fea3ae63d43?w=600&q=75" alt="Colorful market and architecture in Marrakech, Morocco" width="600" height="450" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;"><div class="dest-overlay"><h3 style="font-size:1.3rem;margin-bottom:4px;font-family:'Playfair Display',serif;">Marrakech, Morocco</h3><p style="font-size:0.88rem;opacity:0.85;">Vibrant souks &amp; desert magic</p></div></div>
+      <div class="dest-card fade-up" style="aspect-ratio:4/3;"><img src="https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?w=600&q=75" alt="Sydney Opera House and Harbour Bridge" width="600" height="450" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;"><div class="dest-overlay"><h3 style="font-size:1.3rem;margin-bottom:4px;font-family:'Playfair Display',serif;">Sydney, Australia</h3><p style="font-size:0.88rem;opacity:0.85;">Iconic landmarks &amp; coastal beauty</p></div></div>
+      <div class="dest-card fade-up" style="aspect-ratio:4/3;"><img src="https://images.unsplash.com/photo-1526392060635-9d6019884377?w=600&q=75" alt="Ancient ruins of Machu Picchu in the Andes" width="600" height="450" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;"><div class="dest-overlay"><h3 style="font-size:1.3rem;margin-bottom:4px;font-family:'Playfair Display',serif;">Machu Picchu, Peru</h3><p style="font-size:0.88rem;opacity:0.85;">Lost city in the clouds</p></div></div>
+      <div class="dest-card fade-up" style="aspect-ratio:4/3;"><img src="https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?w=600&q=75" alt="Istanbul skyline with mosques and the Bosphorus" width="600" height="450" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;"><div class="dest-overlay"><h3 style="font-size:1.3rem;margin-bottom:4px;font-family:'Playfair Display',serif;">Istanbul, Turkey</h3><p style="font-size:0.88rem;opacity:0.85;">Where East meets West</p></div></div>
+      <div class="dest-card fade-up" style="aspect-ratio:4/3;"><img src="https://images.unsplash.com/photo-1508009603885-50cf7c579365?w=600&q=75" alt="Golden temples and bustling streets of Bangkok" width="600" height="450" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;"><div class="dest-overlay"><h3 style="font-size:1.3rem;margin-bottom:4px;font-family:'Playfair Display',serif;">Bangkok, Thailand</h3><p style="font-size:0.88rem;opacity:0.85;">Golden temples &amp; street food paradise</p></div></div>
+      <div class="dest-card fade-up" style="aspect-ratio:4/3;"><img src="https://images.unsplash.com/photo-1504829857797-ddff29c27927?w=600&q=75" alt="Northern lights over dramatic Icelandic landscape" width="600" height="450" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;"><div class="dest-overlay"><h3 style="font-size:1.3rem;margin-bottom:4px;font-family:'Playfair Display',serif;">Iceland</h3><p style="font-size:0.88rem;opacity:0.85;">Northern lights &amp; volcanic wonders</p></div></div>
+      <div class="dest-card fade-up" style="aspect-ratio:4/3;"><img src="https://images.unsplash.com/photo-1500759285222-a95626b934cb?w=600&q=75" alt="Colorful vintage cars on the streets of Havana, Cuba" width="600" height="450" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;"><div class="dest-overlay"><h3 style="font-size:1.3rem;margin-bottom:4px;font-family:'Playfair Display',serif;">Havana, Cuba</h3><p style="font-size:0.88rem;opacity:0.85;">Vintage charm &amp; Caribbean soul</p></div></div>
+    </div>
+
+    <div style="text-align:center;margin-top:40px;" class="fade-up">
+      <button id="show-more-dest" class="btn-show-more" onclick="toggleDestinations()">
+        <span>Show More Destinations</span>
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PACKAGES ===== -->
+<section id="packages" class="section">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:48px;" class="fade-up">
+      <h2 class="section-title">Travel Packages</h2>
+      <p class="section-sub" style="margin:0 auto;">Choose your pace, choose your style. Every package is fully customizable to suit your preferences.</p>
+    </div>
+    <div class="pkg-grid">
+      <!-- City Break -->
+      <div class="package-card fade-up">
+        <img src="https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?w=600&q=75" alt="European city street with historic architecture" width="600" height="340" loading="lazy" style="width:100%;height:220px;object-fit:cover;">
+        <div style="padding:28px;">
+          <h3 style="font-family:'Playfair Display',serif;font-size:1.4rem;margin-bottom:4px;">City Break</h3>
+          <p style="color:var(--neutral-700);font-size:0.92rem;margin-bottom:16px;">3–5 days of culture, food &amp; exploration</p>
+          <p style="font-size:1.6rem;font-weight:700;color:var(--ocean-700);margin-bottom:16px;">From $899</p>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;margin-bottom:24px;font-size:0.9rem;color:var(--neutral-700);">
+            <li>&#10003; Flight booking guidance</li><li>&#10003; Boutique hotel (3–4 star)</li><li>&#10003; Airport transfers</li><li>&#10003; Walking tour included</li><li>&#10003; 24/7 travel support</li>
+          </ul>
+          <a href="#contact" class="btn-primary" style="width:100%;justify-content:center;">Request Itinerary</a>
+        </div>
+      </div>
+      <!-- Beach Reset -->
+      <div class="package-card featured fade-up">
+        <span class="featured-badge">Most Popular</span>
+        <img src="https://images.unsplash.com/photo-1510414842594-a61c69b5ae57?w=600&q=75" alt="Tropical beach with crystal-clear ocean water" width="600" height="340" loading="lazy" style="width:100%;height:220px;object-fit:cover;">
+        <div style="padding:28px;">
+          <h3 style="font-family:'Playfair Display',serif;font-size:1.4rem;margin-bottom:4px;">Beach Reset</h3>
+          <p style="color:var(--neutral-700);font-size:0.92rem;margin-bottom:16px;">5–7 days of sun, sand &amp; total relaxation</p>
+          <p style="font-size:1.6rem;font-weight:700;color:var(--ocean-700);margin-bottom:16px;">From $1,499</p>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;margin-bottom:24px;font-size:0.9rem;color:var(--neutral-700);">
+            <li>&#10003; Return flight guidance</li><li>&#10003; Beachfront resort stay</li><li>&#10003; All transfers included</li><li>&#10003; Spa session &amp; water sports</li><li>&#10003; 24/7 travel support</li>
+          </ul>
+          <a href="#contact" class="btn-primary" style="width:100%;justify-content:center;">Request Itinerary</a>
+        </div>
+      </div>
+      <!-- Adventure Trail -->
+      <div class="package-card fade-up">
+        <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=600&q=75" alt="Mountain trail with dramatic landscape" width="600" height="340" loading="lazy" style="width:100%;height:220px;object-fit:cover;">
+        <div style="padding:28px;">
+          <h3 style="font-family:'Playfair Display',serif;font-size:1.4rem;margin-bottom:4px;">Adventure Trail</h3>
+          <p style="color:var(--neutral-700);font-size:0.92rem;margin-bottom:16px;">7–10 days of thrills &amp; discovery</p>
+          <p style="font-size:1.6rem;font-weight:700;color:var(--ocean-700);margin-bottom:16px;">From $2,199</p>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;margin-bottom:24px;font-size:0.9rem;color:var(--neutral-700);">
+            <li>&#10003; Multi-leg flight guidance</li><li>&#10003; Lodge &amp; camp accommodation</li><li>&#10003; Professional guide</li><li>&#10003; Activities &amp; gear included</li><li>&#10003; 24/7 travel support</li>
+          </ul>
+          <a href="#contact" class="btn-primary" style="width:100%;justify-content:center;">Request Itinerary</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== WHY US ===== -->
+<section id="why-us" class="section" style="background:var(--neutral-50);">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:48px;" class="fade-up">
+      <h2 class="section-title">Why Choose AtlasVoyage</h2>
+      <p class="section-sub" style="margin:0 auto;">Over 12,000 travelers trust us to turn their travel dreams into reality. Here's why.</p>
+    </div>
+    <div class="feature-grid">
+      <div class="feature-card fade-up">
+        <div class="feature-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+        <h3 style="font-size:1.15rem;margin-bottom:8px;font-family:'Inter',sans-serif;font-weight:700;">Custom Itineraries in 24h</h3>
+        <p style="color:var(--neutral-700);font-size:0.92rem;line-height:1.65;">Tell us your dream trip, and we'll craft a personalized itinerary within 24 hours—completely free, no strings attached.</p>
+      </div>
+      <div class="feature-card fade-up">
+        <div class="feature-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-4h6v4"/><path d="M9 10h.01"/><path d="M15 10h.01"/></svg></div>
+        <h3 style="font-size:1.15rem;margin-bottom:8px;font-family:'Inter',sans-serif;font-weight:700;">Handpicked Hotels</h3>
+        <p style="color:var(--neutral-700);font-size:0.92rem;line-height:1.65;">Every property is personally vetted by our team for quality, location, and value. No cookie-cutter bookings.</p>
+      </div>
+      <div class="feature-card fade-up">
+        <div class="feature-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <h3 style="font-size:1.15rem;margin-bottom:8px;font-family:'Inter',sans-serif;font-weight:700;">Transparent Pricing</h3>
+        <p style="color:var(--neutral-700);font-size:0.92rem;line-height:1.65;">What you see is what you pay. No hidden fees, no surprise charges. We provide clear, upfront pricing guidance.</p>
+      </div>
+      <div class="feature-card fade-up">
+        <div class="feature-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/><circle cx="17" cy="8" r="2"/></svg></div>
+        <h3 style="font-size:1.15rem;margin-bottom:8px;font-family:'Inter',sans-serif;font-weight:700;">24/7 Local Support</h3>
+        <p style="color:var(--neutral-700);font-size:0.92rem;line-height:1.65;">Our on-the-ground team is available around the clock, wherever you travel. Help is always just a call away.</p>
+      </div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:40px;margin-top:56px;" class="fade-up">
+      <div style="text-align:center;"><p style="font-size:2rem;font-weight:800;color:var(--ocean-600);">12,000+</p><p style="font-size:0.88rem;color:var(--neutral-700);">Travelers served</p></div>
+      <div style="text-align:center;"><p style="font-size:2rem;font-weight:800;color:var(--ocean-600);">4.8/5</p><p style="font-size:0.88rem;color:var(--neutral-700);">Average rating</p></div>
+      <div style="text-align:center;"><p style="font-size:2rem;font-weight:800;color:var(--ocean-600);">80+</p><p style="font-size:0.88rem;color:var(--neutral-700);">Destinations</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== REVIEWS ===== -->
+<section id="reviews" class="section">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:48px;" class="fade-up">
+      <h2 class="section-title">What Our Travelers Say</h2>
+      <p class="section-sub" style="margin:0 auto;">Real stories from real travelers who trusted us with their dream vacations.</p>
+    </div>
+    <div class="review-grid">
+      <div class="review-card fade-up">
+        <div class="stars" style="margin-bottom:12px;">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p style="font-size:1rem;line-height:1.7;color:var(--neutral-700);margin-bottom:20px;">"AtlasVoyage made our honeymoon absolutely magical. Every hotel was stunning, every transfer was seamless. We didn't have to worry about a single thing."</p>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div style="width:44px;height:44px;border-radius:50%;background:var(--ocean-100);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--ocean-700);">ER</div>
+          <div><p style="font-weight:600;font-size:0.95rem;">Emily R.</p><p style="font-size:0.8rem;color:var(--neutral-700);">Verified Traveler &bull; Bali Trip</p></div>
+        </div>
+      </div>
+      <div class="review-card fade-up">
+        <div class="stars" style="margin-bottom:12px;">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p style="font-size:1rem;line-height:1.7;color:var(--neutral-700);margin-bottom:20px;">"I've used many travel agencies, but AtlasVoyage is on another level. The itinerary they built for my Japan trip was incredibly detailed and well-paced."</p>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div style="width:44px;height:44px;border-radius:50%;background:var(--sand-100);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--sand-500);">JK</div>
+          <div><p style="font-weight:600;font-size:0.95rem;">James K.</p><p style="font-size:0.8rem;color:var(--neutral-700);">Verified Traveler &bull; Tokyo Trip</p></div>
+        </div>
+      </div>
+      <div class="review-card fade-up">
+        <div class="stars" style="margin-bottom:12px;">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
+        <p style="font-size:1rem;line-height:1.7;color:var(--neutral-700);margin-bottom:20px;">"From start to finish, the team was responsive and helpful. They even rearranged part of our trip last-minute when our plans changed. Truly flexible service."</p>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div style="width:44px;height:44px;border-radius:50%;background:var(--ocean-100);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--ocean-700);">AM</div>
+          <div><p style="font-weight:600;font-size:0.95rem;">Aisha M.</p><p style="font-size:0.8rem;color:var(--neutral-700);">Verified Traveler &bull; Dubai Trip</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section id="faq" class="section" style="background:var(--neutral-50);">
+  <div class="container" style="max-width:800px;">
+    <div style="text-align:center;margin-bottom:48px;" class="fade-up">
+      <h2 class="section-title">Frequently Asked Questions</h2>
+      <p class="section-sub" style="margin:0 auto;">Got questions? We've got answers. If you don't find what you need, reach out anytime.</p>
+    </div>
+    <div class="fade-up">
+      <div class="faq-item">
+        <button class="faq-btn" aria-expanded="false">What's included in a package?<svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <div class="faq-answer"><p>Our packages typically include flight booking guidance, accommodation, airport transfers, selected activities, and 24/7 support. The exact inclusions are listed on each package and can be fully customized.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-btn" aria-expanded="false">Can I customize my trip?<svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <div class="faq-answer"><p>Absolutely! Every trip we plan is fully customizable. You can adjust the destination, duration, accommodation style, activities, and budget to match your exact preferences.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-btn" aria-expanded="false">What is your cancellation policy?<svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <div class="faq-answer"><p>We offer flexible cancellation on most bookings. If you cancel more than 30 days before departure, you'll receive a full refund. Cancellations within 15–30 days may incur a small fee. Please refer to your booking confirmation for specific terms.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-btn" aria-expanded="false">Do you offer travel insurance?<svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <div class="faq-answer"><p>Yes, we partner with leading insurance providers to offer comprehensive travel insurance covering medical emergencies, trip cancellations, and lost luggage. It can be added to any booking.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-btn" aria-expanded="false">How far in advance should I book?<svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <div class="faq-answer"><p>We recommend booking at least 4–6 weeks before your travel date for the best availability and pricing. For peak seasons and popular destinations, 2–3 months in advance is ideal.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-btn" aria-expanded="false">Do you help with visas?<svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <div class="faq-answer"><p>Yes! We provide visa guidance for all destinations we serve. Our team can advise on requirements, help with application forms, and point you to the right resources to make the process as smooth as possible.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section id="contact" class="section">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:48px;" class="fade-up">
+      <h2 class="section-title">Get in Touch</h2>
+      <p class="section-sub" style="margin:0 auto;">Ready to start planning? Fill out the form and our travel experts will get back to you within 24 hours.</p>
+    </div>
+    <div class="contact-grid fade-up">
+      <!-- Contact Info -->
+      <div>
+        <div style="margin-bottom:28px;">
+          <h3 style="font-family:'Inter',sans-serif;font-weight:700;font-size:1.1rem;margin-bottom:16px;">Contact Information</h3>
+          <div style="display:flex;flex-direction:column;gap:14px;font-size:0.95rem;color:var(--neutral-700);">
+            <p style="display:flex;align-items:center;gap:10px;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--ocean-600)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg> <a href="mailto:hello@atlasvoyage.travel" style="color:var(--ocean-600);text-decoration:none;">hello@atlasvoyage.travel</a></p>
+            <p style="display:flex;align-items:center;gap:10px;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--ocean-600)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg> +1 (212) 555-0187</p>
+            <p style="display:flex;align-items:center;gap:10px;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--ocean-600)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> New York, NY</p>
+            <p style="display:flex;align-items:center;gap:10px;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--ocean-600)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Mon–Sat, 9:00 AM – 7:00 PM</p>
+          </div>
+        </div>
+        <div style="background:var(--ocean-50);border-radius:14px;padding:24px;">
+          <h4 style="font-family:'Inter',sans-serif;font-weight:700;font-size:1rem;margin-bottom:10px;">Our Guarantees</h4>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;font-size:0.92rem;color:var(--neutral-700);">
+            <li>&#10003; Flexible booking — change plans anytime</li>
+            <li>&#10003; Handpicked stays — quality guaranteed</li>
+            <li>&#10003; 24/7 support — we're always here for you</li>
+            <li>&#10003; No hidden fees — transparent pricing</li>
+          </ul>
+        </div>
+      </div>
+      <!-- Booking Form -->
+      <form id="booking-form" novalidate style="background:var(--neutral-50);border-radius:16px;padding:32px;border:1px solid var(--neutral-200);">
+        <div class="form-grid">
+          <div>
+            <label for="field-name" style="font-size:0.88rem;font-weight:600;display:block;margin-bottom:6px;">Full Name *</label>
+            <input id="field-name" type="text" class="form-input" placeholder="John Doe" required>
+            <p class="error-msg">Please enter your name</p>
+          </div>
+          <div>
+            <label for="field-email" style="font-size:0.88rem;font-weight:600;display:block;margin-bottom:6px;">Email *</label>
+            <input id="field-email" type="email" class="form-input" placeholder="john@example.com" required>
+            <p class="error-msg">Please enter a valid email</p>
+          </div>
+          <div>
+            <label for="field-phone" style="font-size:0.88rem;font-weight:600;display:block;margin-bottom:6px;">Phone</label>
+            <input id="field-phone" type="tel" class="form-input" placeholder="+1 555 000 0000">
+          </div>
+          <div>
+            <label for="field-destination" style="font-size:0.88rem;font-weight:600;display:block;margin-bottom:6px;">Destination *</label>
+            <select id="field-destination" class="form-input" required>
+              <option value="">Select destination</option>
+              <option>Bali</option><option>Paris</option><option>Dubai</option><option>Tokyo</option><option>Cape Town</option><option>Swiss Alps</option><option>Santorini</option><option>New York</option><option>Maldives</option><option>Rome</option><option>Barcelona</option><option>Marrakech</option><option>Sydney</option><option>Machu Picchu</option><option>Istanbul</option><option>Bangkok</option><option>Iceland</option><option>Havana</option><option>Other</option>
+            </select>
+            <p class="error-msg">Please select a destination</p>
+          </div>
+          <div>
+            <label for="field-dates" style="font-size:0.88rem;font-weight:600;display:block;margin-bottom:6px;">Travel Dates</label>
+            <input id="field-dates" type="text" class="form-input" placeholder="e.g. Jun 15 – Jun 22">
+          </div>
+          <div>
+            <label for="field-travelers" style="font-size:0.88rem;font-weight:600;display:block;margin-bottom:6px;">Travelers *</label>
+            <input id="field-travelers" type="number" class="form-input" min="1" placeholder="2" required>
+            <p class="error-msg">Enter number of travelers</p>
+          </div>
+          <div style="grid-column:1/-1;">
+            <label for="field-budget" style="font-size:0.88rem;font-weight:600;display:block;margin-bottom:6px;">Budget Range *</label>
+            <select id="field-budget" class="form-input" required>
+              <option value="">Select budget</option>
+              <option>Under $1,000</option><option>$1,000 – $2,500</option><option>$2,500 – $5,000</option><option>$5,000+</option>
+            </select>
+            <p class="error-msg">Please select a budget range</p>
+          </div>
+          <div style="grid-column:1/-1;">
+            <label for="field-message" style="font-size:0.88rem;font-weight:600;display:block;margin-bottom:6px;">Message</label>
+            <textarea id="field-message" class="form-input" rows="4" placeholder="Tell us about your dream trip..."></textarea>
+          </div>
+        </div>
+        <button type="submit" class="btn-primary" style="width:100%;justify-content:center;margin-top:20px;">Send Request &#8594;</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer style="background:var(--neutral-900);color:#fff;padding:56px 0 24px;">
+  <div class="container">
+    <div class="footer-grid" style="margin-bottom:40px;">
+      <div>
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:16px;">
+          <svg width="28" height="28" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="15" stroke="#60bffa" stroke-width="2"/><path d="M8 20 L16 8 L24 20" stroke="#60bffa" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 17 L16 24 L21 17" stroke="#38a3f1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span style="font-family:'Playfair Display',serif;font-weight:700;font-size:1.2rem;">Atlas<span style="color:#60bffa;">Voyage</span></span>
+        </div>
+        <p style="font-size:0.9rem;color:rgba(255,255,255,0.6);line-height:1.7;max-width:320px;">Tailor-made trips. Zero stress. We help you explore the world your way, with handpicked stays and expert support at every step.</p>
+        <div style="display:flex;gap:14px;margin-top:20px;">
+          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Instagram">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Facebook">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </a>
+          <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="LinkedIn">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          </a>
+        </div>
+      </div>
+      <div>
+        <h4 style="font-family:'Inter',sans-serif;font-weight:700;font-size:0.95rem;margin-bottom:16px;">Quick Links</h4>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <a href="#destinations" class="footer-link">Destinations</a>
+          <a href="#packages" class="footer-link">Packages</a>
+          <a href="#why-us" class="footer-link">Why Us</a>
+          <a href="#reviews" class="footer-link">Reviews</a>
+        </div>
+      </div>
+      <div>
+        <h4 style="font-family:'Inter',sans-serif;font-weight:700;font-size:0.95rem;margin-bottom:16px;">Contact</h4>
+        <div style="display:flex;flex-direction:column;gap:10px;font-size:0.9rem;color:rgba(255,255,255,0.6);">
+          <p>hello@atlasvoyage.travel</p>
+          <p>+1 (212) 555-0187</p>
+          <p>New York, NY</p>
+        </div>
+      </div>
+    </div>
+    <div style="border-top:1px solid rgba(255,255,255,0.1);padding-top:20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:0.82rem;color:rgba(255,255,255,0.4);">
+      <p>&copy; 2026 AtlasVoyage Travel. All rights reserved.</p>
+      <p>Prices may vary by season and availability.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Booking Modal -->
+<div id="booking-modal" class="modal-overlay">
+  <div class="modal-content">
+    <button class="modal-close" onclick="closeBookingModal()" aria-label="Close modal">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    <div class="modal-header">
+      <h2 style="font-family:'Playfair Display',serif;font-size:1.6rem;margin-bottom:6px;">Book Your Dream Trip</h2>
+      <p style="color:var(--neutral-700);font-size:0.92rem;">Fill in the details and our experts will craft your perfect itinerary.</p>
+    </div>
+    <form id="modal-booking-form" novalidate>
+      <div class="modal-form-grid">
+        <div>
+          <label for="modal-name" style="font-size:0.85rem;font-weight:600;display:block;margin-bottom:5px;">Full Name *</label>
+          <input id="modal-name" type="text" class="form-input" placeholder="John Doe" required>
+          <p class="error-msg">Please enter your name</p>
+        </div>
+        <div>
+          <label for="modal-email" style="font-size:0.85rem;font-weight:600;display:block;margin-bottom:5px;">Email *</label>
+          <input id="modal-email" type="email" class="form-input" placeholder="john@example.com" required>
+          <p class="error-msg">Please enter a valid email</p>
+        </div>
+        <div>
+          <label for="modal-phone" style="font-size:0.85rem;font-weight:600;display:block;margin-bottom:5px;">Phone</label>
+          <input id="modal-phone" type="tel" class="form-input" placeholder="+1 555 000 0000">
+        </div>
+        <div>
+          <label for="modal-destination" style="font-size:0.85rem;font-weight:600;display:block;margin-bottom:5px;">Destination *</label>
+          <select id="modal-destination" class="form-input" required>
+            <option value="">Select destination</option>
+            <option>Bali</option><option>Paris</option><option>Dubai</option><option>Tokyo</option><option>Cape Town</option><option>Swiss Alps</option><option>Santorini</option><option>New York</option><option>Maldives</option><option>Rome</option><option>Barcelona</option><option>Marrakech</option><option>Sydney</option><option>Machu Picchu</option><option>Istanbul</option><option>Bangkok</option><option>Iceland</option><option>Havana</option><option>Other</option>
+          </select>
+          <p class="error-msg">Please select a destination</p>
+        </div>
+        <div>
+          <label for="modal-travelers" style="font-size:0.85rem;font-weight:600;display:block;margin-bottom:5px;">Travelers *</label>
+          <input id="modal-travelers" type="number" class="form-input" min="1" placeholder="2" required>
+          <p class="error-msg">Enter number of travelers</p>
+        </div>
+        <div>
+          <label for="modal-budget" style="font-size:0.85rem;font-weight:600;display:block;margin-bottom:5px;">Budget Range *</label>
+          <select id="modal-budget" class="form-input" required>
+            <option value="">Select budget</option>
+            <option>Under $1,000</option><option>$1,000 – $2,500</option><option>$2,500 – $5,000</option><option>$5,000+</option>
+          </select>
+          <p class="error-msg">Please select a budget range</p>
+        </div>
+        <div style="grid-column:1/-1;">
+          <label for="modal-message" style="font-size:0.85rem;font-weight:600;display:block;margin-bottom:5px;">Message</label>
+          <textarea id="modal-message" class="form-input" rows="3" placeholder="Tell us about your dream trip..."></textarea>
+        </div>
+      </div>
+      <button type="submit" class="btn-primary" style="width:100%;justify-content:center;margin-top:18px;">Send Request &#8594;</button>
+    </form>
+  </div>
+</div>
+
+<!-- Toast -->
+<div id="toast" class="toast">&#10003; Your request has been sent! We'll be in touch within 24 hours.</div>
+
+<script src="assets/script.js"></script>
+</body>
+</html>
